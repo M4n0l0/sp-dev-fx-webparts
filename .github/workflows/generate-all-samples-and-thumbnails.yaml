@@ -252,12 +252,13 @@ jobs:
       - name: Tally discussion reactions
         id: reactions
         uses: ./.github/actions/tally-reactions
+        continue-on-error: true
 
       - name: Save likes.json into Docs/data
         shell: bash
         run: |
           mkdir -p Docs/data
-          echo '${{ steps.reactions.outputs.result }}' > Docs/data/likes.json
+          echo '${{ steps.reactions.outputs.result || '{}' }}' > Docs/data/likes.json
           jq empty Docs/data/likes.json
 
 
